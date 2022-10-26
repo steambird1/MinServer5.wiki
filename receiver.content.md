@@ -18,8 +18,8 @@ To use the `post_data`, use `<form>` like:
 And as for server `example.bp`:
 ```
 <?blue initial
-echo "HTTP/1.1 200 OK"
-echo "Content-Type: text/plain"
+sender.write_header "HTTP/1.1",200,"OK"
+sender.write_attribute "Content-Type","text/html"
 ?>
 <?blue autolen
 ?>
@@ -36,4 +36,22 @@ for i=0~receiver.content.length:
         f.close
         break
 ?>
+```
+
+Please notice that if the `enctype` is not `multipart/form-data` (e.g. Using `XMLHttpRequest` and the content is filled in `send()`), the `receiver.content` will be a `post_data` object without any attribute or name.
+You can use these code to judge whether it is posted from a form:
+```
+<?blue initial
+sender.write_header "HTTP/1.1",200,"OK"
+sender.write_attribute "Content-Type","text/html"
+?>
+<?blue autolen
+?>
+<?blue
+set s=new list
+if inheritanceof receiver.content,s:
+	echo "From correct &lt;form&gt; call"
+else:
+	echo "Not from correct &lt;form&gt; call (e.g. XMLHttpRequest)"
+
 ```
