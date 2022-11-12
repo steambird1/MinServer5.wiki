@@ -13,3 +13,4 @@ listen [HTML Control].[HTML Event]
 postback [HTML Control].[HTML Attribute]
 ...
 ?>
+**Postback cannot be used as index file, or the postback will fail.**
